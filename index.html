@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civics Study Hub</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#14213b;background:#f1f5f9;line-height:1.5}
+    *{box-sizing:border-box} body{margin:0} button,input{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+    .wrap{max-width:1180px;margin:auto;padding:20px} header{background:linear-gradient(120deg,#172e6c,#463e94);color:white;border-radius:20px;padding:24px;margin-bottom:18px}
+    h1,h2,h3,p{margin:0} h1{font-size:clamp(1.7rem,4vw,2.4rem)} h2{font-size:1.35rem} h3{font-size:1.05rem} header p{color:#dbeafe;margin-top:5px}
+    .eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#bfdbfe}
+    .dashboard,.panel{background:white;border:1px solid #dbe3ee;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #14213b0a}
+    .scores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+    .score{background:#f1f5f9;border-radius:12px;padding:10px;font-size:.8rem;color:#475569}.score strong{display:block;color:#1e3a8a;font-size:1.05rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button,.button{border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font-weight:700;background:white;color:#243450}
+    .tabs button[aria-selected="true"],.primary{background:#1d4ed8;color:white;border-color:#1d4ed8}.button:hover,.tabs button:hover{filter:brightness(.95)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.success{background:#047857;color:white;border-color:#047857}.muted{color:#526178;font-size:.92rem;margin-top:5px}
+    [hidden]{display:none!important}.grid{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .box{border:1px solid #cbd5e1;border-radius:14px;padding:14px;background:#f8fafc;min-width:0}.box h3{margin-bottom:8px}.bank{margin:14px 0}.cards{display:flex;flex-wrap:wrap;gap:8px}
+    .card{background:white;border:2px solid #cbd5e1;border-radius:10px;padding:10px;text-align:left;color:#14213b}.card.selected{border-color:#2563eb;background:#dbeafe}.card.good,.choice.good{border-color:#059669;background:#d1fae5}.card.bad,.choice.bad{border-color:#dc2626;background:#fee2e2}
+    .card small{display:block;color:#991b1b;margin-top:4px}.place{width:100%;margin-bottom:10px;background:#e0e7ff;border:1px dashed #818cf8;color:#312e81;border-radius:9px;padding:8px;font-weight:700}
+    .notice{border-radius:10px;padding:12px;background:#e0e7ff;color:#312e81;margin:12px 0;font-weight:700}.key{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:15px;margin:12px 0}.key ul{padding-left:20px;margin:7px 0}
+    .field{display:block;margin:10px 0}.field label{display:block;font-weight:700;font-size:.9rem}.field input{width:100%;padding:9px;border:2px solid #cbd5e1;border-radius:8px}.field input.good{border-color:#059669}.field input.bad{border-color:#dc2626}.feedback{font-size:.8rem;color:#9f1239}
+    .question{margin-bottom:14px}.question h3{margin-bottom:10px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{background:white;border:2px solid #cbd5e1;border-radius:10px;text-align:left;padding:10px;color:#14213b}.choice.selected{border-color:#2563eb;background:#dbeafe}
+    .building{width:100%;height:100px;border-radius:9px;background:#dbeafe}.picture{width:100%;max-width:240px}.picture svg{height:80px}.building-name{display:block;font-weight:700;font-size:.85rem;text-align:center}
+    .stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#e0e7ff;color:#312e81;border-radius:99px;padding:6px 12px;font-weight:800;font-size:.85rem}.game-intro{background:#eef2ff;padding:18px;border-radius:12px}
+    @media(max-width:700px){.scores{grid-template-columns:repeat(2,1fr)}.two,.three,.choices{grid-template-columns:1fr}.wrap{padding:12px}.panel,.dashboard{padding:15px}.tabs button{flex:1 1 43%}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header><div class="eyebrow">7th grade civics study hub</div><h1>Congress, Committees &amp; the 3 Branches</h1><p>Practice your civics skills, track your scores, and take on the trivia challenge!</p></header>
+  <section class="dashboard" aria-labelledby="score-title"><h2 id="score-title">Your scores</h2><p class="muted">Latest checked scores for this visit. A dash means you haven't checked that activity yet.</p><div id="scores" class="scores" aria-live="polite"></div></section>
+  <nav class="tabs" aria-label="Study modes">
+    <button type="button" data-tab="sort" aria-selected="true">Congress sort</button><button type="button" data-tab="type" aria-selected="false">Type answers</button><button type="button" data-tab="quiz" aria-selected="false">Committees quiz</button><button type="button" data-tab="branches" aria-selected="false">3 branches</button><button type="button" data-tab="game" aria-selected="false">Trivia game</button>
+  </nav>
+  <section id="sort" class="panel"></section>
+  <section id="type" class="panel" hidden></section>
+  <section id="quiz" class="panel" hidden></section>
+  <section id="branches" class="panel" hidden></section>
+  <section id="game" class="panel" hidden></section>
+</main>
+<script>
+'use strict';
+const chambers = {senate:'U.S. Senate',house:'House of Representatives'};
+const congress = [
+  {text:'100 total seats (2 from each state)',answer:'senate'},
+  {text:'Members serve 6-year terms',answer:'senate'},
+  {text:'Members must be at least 30 years old',answer:'senate'},
+  {text:'Members must have been citizens for at least 9 years',answer:'senate'},
+  {text:'Called the upper house of Congress',answer:'senate'},
+  {text:'Confirms many presidential appointments',answer:'senate'},
+  {text:'435 voting seats based on state population',answer:'house'},
+  {text:'Members serve 2-year terms',answer:'house'},
+  {text:'Members must be at least 25 years old',answer:'house'},
+  {text:'Members must have been citizens for at least 7 years',answer:'house'},
+  {text:'Called the lower house of Congress',answer:'house'},
+  {text:'Bills for raising revenue must start here',answer:'house'}
+];
+const typed = [
+  {group:'senate',q:'How many seats are in the Senate?',answer:'100',accept:['100','one hundred']},
+  {group:'senate',q:'How many years is a Senate term?',answer:'6 years',accept:['6','6 years','six','six years']},
+  {group:'senate',q:'What is the minimum age for a senator?',answer:'30 years old',accept:['30','30 years old','thirty','thirty years old']},
+  {group:'senate',q:'How many years of citizenship are required for a senator?',answer:'9 years',accept:['9','9 years','nine','nine years']},
+  {group:'senate',q:'Where must a senator live when elected?',answer:'The state they represent',accept:['state','their state','the state','the state they represent','state they represent','in the state they represent']},
+  {group:'senate',q:'Is the Senate the upper or lower house?',answer:'Upper house',accept:['upper','upper house','the upper house']},
+  {group:'house',q:'How many voting seats are in the House?',answer:'435',accept:['435','four hundred thirty five','four hundred and thirty five']},
+  {group:'house',q:'How many years is a House term?',answer:'2 years',accept:['2','2 years','two','two years']},
+  {group:'house',q:'What is the minimum age for a representative?',answer:'25 years old',accept:['25','25 years old','twenty five','twenty five years old']},
+  {group:'house',q:'How many years of citizenship are required for a representative?',answer:'7 years',accept:['7','7 years','seven','seven years']},
+  {group:'house',q:'Where must a representative live when elected?',answer:'The state they represent',accept:['state','their state','the state','the state they represent','state they represent','in the state they represent']},
+  {group:'house',q:'What determines how many House seats a state gets?',answer:'Population',accept:['population','state population','the population','people','census']}
+];
+const committeeQuestions = [
+  {q:'Why does Congress use committees?',a:'To divide work and study bills in smaller groups',wrong:['To replace the President','To run state elections','To choose justices without a vote'],explain:'Committees let members focus on particular subjects and bills.'},
+  {q:'What is a standing committee?',a:'A permanent committee that continues from Congress to Congress',wrong:['A group that meets for one day','A group of Supreme Court justices','A committee whose members must stand'],explain:'Standing committees handle ongoing subjects.'},
+  {q:'What is a select or special committee?',a:'A committee created for a particular purpose',wrong:['A permanent committee for all bills','A group of governors','A committee that elects the President'],explain:'Select committees are created for specific purposes and can be temporary or long-lasting.'},
+  {q:'Who serves on a joint committee?',a:'Members of both the House and Senate',wrong:['Only senators','Only governors','The President and Supreme Court'],explain:'Joint committees include members from both chambers.'},
+  {q:'What does a conference committee do?',a:'Works out differences between House and Senate versions of a bill',wrong:['Writes presidential speeches','Decides whether laws are constitutional','Counts the population'],explain:'A conference committee helps the chambers agree on a common bill.'}
+];
+const branches = {
+  legislative:{name:'Legislative',building:'U.S. Capitol',symbol:'capitol'},
+  executive:{name:'Executive',building:'White House',symbol:'house'},
+  judicial:{name:'Judicial',building:'U.S. Supreme Court',symbol:'court'}
+};
+const facts = [
+  {text:"Makes the nation's laws",answer:'legislative'},{text:'Includes the Senate and House',answer:'legislative'},{text:'Can declare war and approve spending',answer:'legislative'},
+  {text:'Enforces and carries out laws',answer:'executive'},{text:'Includes the President and Cabinet',answer:'executive'},{text:'The President can veto bills',answer:'executive'},
+  {text:'Interprets laws',answer:'judicial'},{text:'Includes the Supreme Court and other federal courts',answer:'judicial'},{text:'Can decide whether laws follow the Constitution',answer:'judicial'}
+];
+const gameQuestions = [
+  ...committeeQuestions,
+  {q:'How many senators represent each state?',a:'2',wrong:['1','3','Depends on population'],explain:'Each state elects two senators.'},
+  {q:'How long is a representative’s term?',a:'2 years',wrong:['4 years','6 years','For life'],explain:'Representatives are elected every two years.'},
+  {q:'How long is a senator’s term?',a:'6 years',wrong:['2 years','4 years','For life'],explain:'Senators serve six-year terms.'},
+  {q:'Which branch makes federal laws?',a:'Legislative',wrong:['Executive','Judicial','Military'],explain:'Congress is the legislative branch.'},
+  {q:'Which branch carries out federal laws?',a:'Executive',wrong:['Legislative','Judicial','State'],explain:'The executive branch enforces laws.'},
+  {q:'Which branch interprets laws?',a:'Judicial',wrong:['Executive','Legislative','Local'],explain:'Federal courts interpret and apply laws.'},
+  {q:'Where does Congress meet?',a:'U.S. Capitol',wrong:['White House','Supreme Court building','Pentagon'],explain:'The Senate and House meet in the Capitol.'},
+  {q:'Which building is associated with the President?',a:'White House',wrong:['U.S. Capitol','Supreme Court building','Library of Congress'],explain:'The President lives and works at the White House.'},
+  {q:'Which chamber confirms many presidential appointments?',a:'Senate',wrong:['House of Representatives','Supreme Court','Cabinet'],explain:'The Senate provides advice and consent on many appointments.'},
+  {q:'What determines how House seats are divided among states?',a:'Population',wrong:['Land area','Number of senators','State age'],explain:'House seats are apportioned among states by population.'}
+];
+const $ = id => document.getElementById(id);
+const shuffle = list => {const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escapeHtml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scoreNames={sort:'Congress sort',type:'Typed answers',quiz:'Committees',branches:'Branches',game:'Trivia game'};
+const scores={sort:null,type:null,quiz:null,branches:null,game:null};
+function updateScores(){ $('scores').innerHTML=Object.keys(scores).map(k=>`<div class="score">${scoreNames[k]}<strong>${scores[k]===null?'—':escapeHtml(scores[k])}</strong></div>`).join('') }
+function setScore(key,value){scores[key]=value;updateScores()}
+function toggleTab(id){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));Object.keys(scoreNames).forEach(k=>$(k).hidden=k!==id)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>toggleTab(b.dataset.tab)));
+function keyButton(id){const el=$(id);el.hidden=!el.hidden}
+function banner(id,text){$(id).textContent=text;$(id).hidden=false}
+function illustration(key){
+  const roof=key==='legislative'?'<path d="M75 48 Q75 8 100 8 Q125 8 125 48Z" fill="#fff" stroke="#64748b" stroke-width="2"/>':`<path d="M48 50 L100 ${key==='judicial'?19:32} L152 50Z" fill="#fff" stroke="#64748b" stroke-width="2"/>`;
+  return `<svg class="building" viewBox="0 0 200 100" role="img" aria-label="${key==='legislative'?'Domed government building':key==='executive'?'White mansion':'Columned marble courthouse'}"><rect width="200" height="100" fill="#bfdbfe"/><rect y="84" width="200" height="16" fill="${key==='judicial'?'#cbd5e1':'#86efac'}"/>${roof}<rect x="36" y="48" width="128" height="36" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M55 50v32 M75 50v32 M100 50v32 M125 50v32 M145 50v32" stroke="#94a3b8" stroke-width="5"/><path d="M30 84h140" stroke="#64748b" stroke-width="4"/></svg>`;
+}
+let sortCards,sortSelected=null,sortGraded=false,sortKey=false;
+function resetSort(){sortCards=shuffle(congress.map((c,i)=>({...c,id:i,zone:null})));sortSelected=null;sortGraded=false;sortKey=false;setScore('sort',null);renderSort()}
+function sortCard(c){return `<button type="button" draggable="true" data-sort-card="${c.id}" class="card ${sortSelected===c.id?'selected':''} ${sortGraded&&c.zone?(c.zone===c.answer?'good':'bad'):''}">${escapeHtml(c.text)}${sortGraded&&c.zone&&c.zone!==c.answer?`<small>Try the other chamber.</small>`:''}</button>`}
+function renderSort(){
+  const placed=zone=>sortCards.filter(c=>c.zone===zone).map(sortCard).join('')||'<span class="muted">No cards yet.</span>';
+  $('sort').innerHTML=`<h2>Senate vs. House of Representatives</h2><p class="muted">Select a card, then choose a chamber. Select a placed card to return it. You can also drag cards.</p>
+  <div class="actions"><button class="button success" data-sort-action="check">Check answers</button><button class="button" data-sort-action="key">${sortKey?'Hide':'Show'} answer key</button><button class="button" data-sort-action="reset">Shuffle &amp; start over</button></div>
+  <div id="sort-message" class="notice" role="status" hidden></div>${sortKey?`<div class="key two grid">${Object.keys(chambers).map(k=>`<div><h3>${chambers[k]}</h3><ul>${congress.filter(c=>c.answer===k).map(c=>`<li>${escapeHtml(c.text)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  <div class="box bank"><h3>Cards to sort (${sortCards.filter(c=>!c.zone).length} left)</h3><div class="cards" data-sort-zone="bank">${placed(null)}</div></div><div class="grid two">${Object.keys(chambers).map(k=>`<div class="box" data-sort-zone="${k}"><h3>${chambers[k]} (${sortCards.filter(c=>c.zone===k).length})</h3><button class="place" data-sort-place="${k}">Place selected card here</button><div class="cards">${placed(k)}</div></div>`).join('')}</div>`;
+}
+function moveSort(id,zone){const c=sortCards.find(c=>c.id===id);if(!c)return;c.zone=zone;sortSelected=null;sortGraded=false;setScore('sort',null);renderSort()}
+$('sort').addEventListener('click',e=>{const card=e.target.closest('[data-sort-card]'),place=e.target.closest('[data-sort-place]'),action=e.target.closest('[data-sort-action]');if(card){const c=sortCards.find(c=>c.id===Number(card.dataset.sortCard));if(c.zone)moveSort(c.id,null);else{sortSelected=sortSelected===c.id?null:c.id;renderSort()}}else if(place&&sortSelected!==null)moveSort(sortSelected,place.dataset.sortPlace);else if(action){if(action.dataset.sortAction==='reset')resetSort();if(action.dataset.sortAction==='key'){sortKey=!sortKey;renderSort()}if(action.dataset.sortAction==='check'){sortGraded=true;const correct=sortCards.filter(c=>c.zone===c.answer).length,left=sortCards.filter(c=>!c.zone).length;setScore('sort',`${correct} / 12`);renderSort();banner('sort-message',`Score: ${correct} / 12. ${left?`${left} card(s) still to place.`:correct===12?'Perfect!':'Review the red cards and try again.'}`)}}});
+$('sort').addEventListener('dragstart',e=>{const c=e.target.closest('[data-sort-card]');if(c)e.dataTransfer.setData('text/plain','sort:'+c.dataset.sortCard)});
+$('sort').addEventListener('dragover',e=>{if(e.target.closest('[data-sort-zone]'))e.preventDefault()});
+$('sort').addEventListener('drop',e=>{const z=e.target.closest('[data-sort-zone]'),p=e.dataTransfer.getData('text/plain');if(z&&p.startsWith('sort:')){e.preventDefault();moveSort(Number(p.slice(5)),z.dataset.sortZone==='bank'?null:z.dataset.sortZone)}});
+let typeKey=false;
+function renderType(){ $('type').innerHTML=`<h2>Type your Congress facts</h2><p class="muted">Use short answers, then check your work.</p><div class="actions"><button class="button success" id="type-check">Check answers</button><button class="button" id="type-key-btn">Show answer key</button><button class="button" id="type-clear">Clear answers</button></div><div id="type-message" class="notice" role="status" hidden></div><div id="type-key" class="key" hidden>${typed.map(q=>`<div><strong>${escapeHtml(q.q)}</strong> ${escapeHtml(q.answer)}</div>`).join('')}</div><div class="grid two">${Object.keys(chambers).map(k=>`<div class="box"><h3>${chambers[k]}</h3>${typed.map((q,i)=>q.group===k?`<div class="field"><label for="typed-${i}">${escapeHtml(q.q)}</label><input id="typed-${i}" autocomplete="off" placeholder="Type answer..."><div class="feedback" id="typed-feedback-${i}" aria-live="polite"></div></div>`:'').join('')}</div>`).join('')}</div>`;
+  $('type-check').onclick=()=>{let n=0;typed.forEach((q,i)=>{const input=$('typed-'+i),value=input.value.trim().toLowerCase().replace(/[-,]/g,' ').replace(/\s+/g,' '),ok=q.accept.includes(value);n+=Number(ok);input.classList.toggle('good',ok);input.classList.toggle('bad',!ok);$('typed-feedback-'+i).textContent=ok?'Correct!':value?'Not quite. Try again or see the answer key.':'Please enter an answer.'});setScore('type',`${n} / 12`);banner('type-message',`Score: ${n} / 12. ${n===12?'Excellent work!':'Review your answers and try again.'}`)};
+  $('type-key-btn').onclick=()=>{keyButton('type-key');$('type-key-btn').textContent=$('type-key').hidden?'Show answer key':'Hide answer key'};
+  $('type-clear').onclick=()=>{setScore('type',null);renderType()};
+  $('type').oninput=e=>{if(e.target.matches('input')){setScore('type',null);$('type-message').hidden=true;e.target.classList.remove('good','bad');$('typed-feedback-'+e.target.id.slice(6)).textContent=''}};
+}
+let quizOrder,quizAnswers,quizGraded=false,quizKey=false;
+function resetQuiz(){quizOrder=shuffle(committeeQuestions).map(q=>({...q,choices:shuffle([q.a,...q.wrong])}));quizAnswers={};quizGraded=false;quizKey=false;setScore('quiz',null);renderQuiz()}
+function renderQuiz(){ $('quiz').innerHTML=`<h2>Congressional committees quiz</h2><p class="muted">Answer all five questions, then check your score.</p><div class="actions"><button class="button success" data-quiz-action="check">Check answers</button><button class="button" data-quiz-action="key">${quizKey?'Hide':'Show'} answer key</button><button class="button" data-quiz-action="reset">Shuffle &amp; retake</button></div><div id="quiz-message" class="notice" role="status" hidden></div>${quizKey?`<div class="key">${quizOrder.map(q=>`<p><strong>${escapeHtml(q.q)}</strong> ${escapeHtml(q.a)}. ${escapeHtml(q.explain)}</p>`).join('')}</div>`:''}${quizOrder.map((q,i)=>`<div class="box question"><h3>${i+1}. ${escapeHtml(q.q)}</h3><div class="choices">${q.choices.map((c,j)=>`<button class="choice ${quizGraded?(c===q.a?'good':quizAnswers[i]===c?'bad':''):quizAnswers[i]===c?'selected':''}" data-quiz-q="${i}" data-quiz-choice="${j}" aria-pressed="${quizAnswers[i]===c}">${escapeHtml(c)}</button>`).join('')}</div>${quizGraded?`<p class="muted">${escapeHtml(q.explain)}</p>`:''}</div>`).join('')}` }
+$('quiz').onclick=e=>{const choice=e.target.closest('[data-quiz-q]'),a=e.target.closest('[data-quiz-action]');if(choice){const i=Number(choice.dataset.quizQ);quizAnswers[i]=quizOrder[i].choices[Number(choice.dataset.quizChoice)];quizGraded=false;setScore('quiz',null);renderQuiz()}else if(a){if(a.dataset.quizAction==='reset')resetQuiz();if(a.dataset.quizAction==='key'){quizKey=!quizKey;renderQuiz()}if(a.dataset.quizAction==='check'){quizGraded=true;const n=quizOrder.filter((q,i)=>quizAnswers[i]===q.a).length,left=quizOrder.length-Object.keys(quizAnswers).length;setScore('quiz',`${n} / 5`);renderQuiz();banner('quiz-message',`Score: ${n} / 5. ${left?`${left} question(s) unanswered.`:n===5?'Perfect!':'Review the explanations and try again.'}`)}}};
+let branchCards,branchPics,branchSelected=null,branchMode='fixed',branchGraded=false,branchKey=false;
+function resetBranches(){branchCards=shuffle(facts.map((f,i)=>({...f,id:i,zone:null})));branchPics=shuffle(Object.keys(branches).map((k,i)=>({id:i,answer:k,zone:null})));branchSelected=null;branchGraded=false;branchKey=false;setScore('branches',null);renderBranches()}
+function branchCard(c,pic=false){const selected=branchSelected&&branchSelected.kind===(pic?'pic':'fact')&&branchSelected.id===c.id;return `<button draggable="true" data-branch-card="${c.id}" data-kind="${pic?'pic':'fact'}" class="card ${pic?'picture':''} ${selected?'selected':''} ${branchGraded&&c.zone?(c.zone===c.answer?'good':'bad'):''}">${pic?illustration(c.answer)+'<span class="building-name">'+(c.zone?'Select to return':'Select this building')+'</span>':escapeHtml(c.text)}${branchGraded&&c.zone&&c.zone!==c.answer?'<small>Try another branch.</small>':''}</button>`}
+function renderBranches(){
+  const factsIn=z=>branchCards.filter(c=>c.zone===z).map(c=>branchCard(c)).join('')||'<span class="muted">No facts here.</span>';
+  $('branches').innerHTML=`<h2>The 3 branches &amp; buildings</h2><p class="muted">Select a fact and then a branch. In picture-match mode, select a building and then its branch. Placed cards return to the bank when selected. Dragging works too.</p><div class="actions"><button class="button ${branchMode==='fixed'?'primary':''}" data-branch-mode="fixed" aria-pressed="${branchMode==='fixed'}">Buildings shown (9 points)</button><button class="button ${branchMode==='match'?'primary':''}" data-branch-mode="match" aria-pressed="${branchMode==='match'}">Match buildings (12 points)</button></div><div class="actions"><button class="button success" data-branch-action="check">Check answers</button><button class="button" data-branch-action="key">${branchKey?'Hide':'Show'} answer key</button><button class="button" data-branch-action="reset">Shuffle &amp; start over</button></div><div id="branch-message" class="notice" role="status" hidden></div>${branchKey?`<div class="key grid three">${Object.keys(branches).map(k=>`<div><h3>${branches[k].name}: ${branches[k].building}</h3><ul>${facts.filter(f=>f.answer===k).map(f=>`<li>${escapeHtml(f.text)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  ${branchMode==='match'?`<div class="box bank"><h3>Buildings to match (${branchPics.filter(p=>!p.zone).length} left)</h3><div class="cards" data-branch-zone="bank" data-zone-kind="pic">${branchPics.filter(p=>!p.zone).map(p=>branchCard(p,true)).join('')||'<span class="muted">All buildings placed.</span>'}</div></div>`:''}
+  <div class="box bank"><h3>Facts to sort (${branchCards.filter(c=>!c.zone).length} left)</h3><div class="cards" data-branch-zone="bank" data-zone-kind="fact">${factsIn(null)}</div></div>
+  <div class="grid three">${Object.keys(branches).map(k=>{const b=branches[k],p=branchPics.find(x=>x.zone===k);return `<div class="box"><h3>${b.name} branch</h3>${branchMode==='fixed'?illustration(k)+`<span class="building-name">${b.building}</span>`:`<div data-branch-zone="${k}" data-zone-kind="pic">${p?branchCard(p,true):'<p class="muted">No building placed.</p>'}<button class="place" data-branch-place="${k}" data-kind="pic">Place selected building here</button></div>`}<div data-branch-zone="${k}" data-zone-kind="fact"><button class="place" data-branch-place="${k}" data-kind="fact">Place selected fact here</button><div class="cards">${factsIn(k)}</div></div></div>`}).join('')}</div>`;
+}
+function moveBranch(kind,id,zone){const items=kind==='pic'?branchPics:branchCards,c=items.find(c=>c.id===id);if(!c||kind==='pic'&&branchMode!=='match')return;if(kind==='pic'&&zone)items.forEach(p=>{if(p.zone===zone&&p.id!==id)p.zone=null});c.zone=zone;branchSelected=null;branchGraded=false;setScore('branches',null);renderBranches()}
+$('branches').onclick=e=>{const c=e.target.closest('[data-branch-card]'),p=e.target.closest('[data-branch-place]'),mode=e.target.closest('[data-branch-mode]'),a=e.target.closest('[data-branch-action]');if(c){const kind=c.dataset.kind,id=Number(c.dataset.branchCard),item=(kind==='pic'?branchPics:branchCards).find(x=>x.id===id);if(item.zone)moveBranch(kind,id,null);else{branchSelected=branchSelected&&branchSelected.kind===kind&&branchSelected.id===id?null:{kind,id};renderBranches()}}else if(p&&branchSelected&&branchSelected.kind===p.dataset.kind)moveBranch(branchSelected.kind,branchSelected.id,p.dataset.branchPlace);else if(mode&&branchMode!==mode.dataset.branchMode){branchMode=mode.dataset.branchMode;branchPics.forEach(p=>p.zone=null);branchSelected=null;branchGraded=false;setScore('branches',null);renderBranches()}else if(a){if(a.dataset.branchAction==='reset')resetBranches();if(a.dataset.branchAction==='key'){branchKey=!branchKey;renderBranches()}if(a.dataset.branchAction==='check'){branchGraded=true;const items=branchMode==='match'?[...branchCards,...branchPics]:branchCards,n=items.filter(c=>c.zone===c.answer).length,left=items.filter(c=>!c.zone).length;setScore('branches',`${n} / ${items.length}`);renderBranches();banner('branch-message',`Score: ${n} / ${items.length}. ${left?`${left} item(s) still to place.`:n===items.length?'Excellent work!':'Review the red items and try again.'}`)}}};
+$('branches').addEventListener('dragstart',e=>{const c=e.target.closest('[data-branch-card]');if(c)e.dataTransfer.setData('text/plain',c.dataset.kind+':'+c.dataset.branchCard)});
+$('branches').addEventListener('dragover',e=>{if(e.target.closest('[data-branch-zone]'))e.preventDefault()});
+$('branches').addEventListener('drop',e=>{const z=e.target.closest('[data-branch-zone]'),p=e.dataTransfer.getData('text/plain').split(':');if(z&&p.length===2&&p[0]===z.dataset.zoneKind){e.preventDefault();moveBranch(p[0],Number(p[1]),z.dataset.branchZone==='bank'?null:z.dataset.branchZone)}});
+let game=null;
+function startGame(){game={questions:shuffle(gameQuestions).map(q=>({...q,choices:shuffle([q.a,...q.wrong])})),index:0,lives:3,score:0,chosen:null,finished:false};setScore('game',null);renderGame()}
+function renderGame(){
+  if(!game){$('game').innerHTML='<h2>Civics trivia challenge</h2><div class="game-intro"><p>Play 3 levels of 5 questions. Earn 10 points for each correct answer. You have 3 lives; each incorrect answer costs one. Finish all 15 questions or play until your lives run out!</p><div class="actions"><button class="button primary" id="game-start">Start game</button></div></div>';$('game-start').onclick=startGame;return}
+  const completed=game.index+(game.chosen!==null?1:0),level=Math.min(3,Math.floor(game.index/5)+1);
+  if(game.finished){$('game').innerHTML=`<h2>${game.lives?'Challenge complete!':'Game over'}</h2><div class="notice" role="status">Final score: ${game.score} / 150 points. You answered ${completed} of 15 questions and finished with ${game.lives} ${game.lives===1?'life':'lives'}.</div><button class="button primary" id="game-start">Play again</button>`;$('game-start').onclick=startGame;return}
+  const q=game.questions[game.index];$('game').innerHTML=`<h2>Civics trivia challenge</h2><div class="stats"><span class="pill">Level ${level} / 3</span><span class="pill">Question ${game.index+1} / 15</span><span class="pill">Lives: ${game.lives}</span><span class="pill">Score: ${game.score} / 150</span></div><div class="box"><h3>${escapeHtml(q.q)}</h3><div class="choices">${q.choices.map((c,i)=>`<button class="choice ${game.chosen!==null?(c===q.a?'good':c===game.chosen?'bad':''):''}" data-game-choice="${i}" ${game.chosen!==null?'disabled':''}>${escapeHtml(c)}</button>`).join('')}</div>${game.chosen!==null?`<div class="notice" role="status">${game.chosen===q.a?'Correct!':'Not quite.'} ${escapeHtml(q.explain)}</div><button class="button primary" id="game-next">${game.lives===0||game.index===14?'See final score':(game.index+1)%5===0?'Next level':'Next question'}</button>`:''}</div>`;
+  document.querySelectorAll('[data-game-choice]').forEach(b=>b.onclick=()=>{if(game.chosen!==null)return;game.chosen=q.choices[Number(b.dataset.gameChoice)];if(game.chosen===q.a)game.score+=10;else game.lives--;renderGame()});
+  const next=$('game-next');if(next)next.onclick=()=>{if(!game.lives||game.index===14){game.finished=true;setScore('game',`${game.score} / 150 pts`)}else{game.index++;game.chosen=null}renderGame()};
+}
+updateScores();resetSort();renderType();resetQuiz();resetBranches();renderGame();
+</script>
+</body>
+</html>
